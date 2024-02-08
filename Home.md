@@ -43,10 +43,10 @@ Create configuration files for each virtual host under /etc/httpd/conf.d/ direct
 Create a virtual host configuration file for proxy
 ![image](https://github.com/dracarys20/localhosting/assets/56256359/2bc84ad4-e6f5-4bda-b078-e545cd33fa8a)
 
-**2. Add rp.local to /etc/hosts **
+**2. Add rp.local to /etc/hosts**
 ![image](https://github.com/dracarys20/localhosting/assets/56256359/e9495fdf-a95d-4d58-aa69-ca48172281cd)
 
-**3. Restart httpd and verify it using curl **
+**3. Restart httpd and verify it using curl**
 - sudo systemctl start httpd 
 ![image](https://github.com/dracarys20/localhosting/assets/56256359/0852551b-19e4-4f53-953e-d29de221d923)
 
