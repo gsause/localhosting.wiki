@@ -1,6 +1,6 @@
 Set up a local environment with AlmaLinux machine as the server with multiple websites, reverse proxy, forward proxy, and load balancing, follow these steps:
 
-##Apache Server Setup for multiple website hosting:
+# Apache Server Setup for multiple website hosting:
 
 1. Install Apache HTTP Server (httpd):
 **sudo dnf install httpd**
@@ -10,10 +10,12 @@ Create configuration files for each virtual host under /etc/httpd/conf.d/ direct
 - /etc/httpd/conf.d/site1.conf
 ![image](https://github.com/dracarys20/localhosting/assets/56256359/696fd2e9-a746-4ae7-bbd4-f779b335e0d1)
 
+-
 
 - /etc/httpd/conf.d/site2.conf
 ![image](https://github.com/dracarys20/localhosting/assets/56256359/f768c982-bd46-4ac7-ab5e-07afb1a2862c)
 
+-
 
 3. Create directories for website files:
 3.1 Make directory under /var/www/html/ directory.
@@ -40,7 +42,7 @@ Create configuration files for each virtual host under /etc/httpd/conf.d/ direct
 ![image](https://github.com/dracarys20/localhosting/assets/56256359/bc9bd4c1-4872-45d3-8108-b91b68edf43d)
 
 
-##Apache Server Setup for reverse proxy:
+## Apache Server Setup for reverse proxy:
 
 1. Configure Reverse Proxy:
 Create a virtual host configuration file for proxy
@@ -54,6 +56,6 @@ Create a virtual host configuration file for proxy
 ![image](https://github.com/dracarys20/localhosting/assets/56256359/c8b6e4e6-03cb-4207-8772-406666db735f)
 
 
-##Apache Server Setup for load balancer:
+## Apache Server Setup for load balancer:
 
 1.
