@@ -47,10 +47,24 @@ Create a virtual host configuration file for proxy
 ![image](https://github.com/dracarys20/localhosting/assets/56256359/e9495fdf-a95d-4d58-aa69-ca48172281cd)
 
 **3. Restart httpd and verify it using curl**
-- sudo systemctl start httpd 
+- sudo systemctl start httpd
+
 ![image](https://github.com/dracarys20/localhosting/assets/56256359/0852551b-19e4-4f53-953e-d29de221d923)
 
 
 ## Apache Server Setup for load balancer:
 
-1.
+**1. Configure Load Balancer**
+ 
+![image](https://github.com/dracarys20/localhosting/assets/56256359/aaeff158-7f0d-4039-b77e-64d54113d285)
+
+<_Proxy balancer://mycluster_> defines a load balancer named mycluster with two backend members: site1.local and site2.local
+
+**2. Add rp.local to /etc/hosts**
+![image](https://github.com/dracarys20/localhosting/assets/56256359/d4cf204d-20e3-4c59-a331-4be56a663e06)
+
+**3. Restart httpd and verify it using curl**
+- sudo systemctl start httpd
+
+![image](https://github.com/dracarys20/localhosting/assets/56256359/2b537985-1bf1-4210-86da-34c6c6857a75)
+
