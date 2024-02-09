@@ -68,3 +68,8 @@ Create a virtual host configuration file for proxy
 
 ![image](https://github.com/dracarys20/localhosting/assets/56256359/2b537985-1bf1-4210-86da-34c6c6857a75)
 
+
+## Apache Server Setup for forward proxy:
+
+**1. Configure forward proxy**
+
