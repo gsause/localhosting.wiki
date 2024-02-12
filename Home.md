@@ -72,4 +72,24 @@ Create a virtual host configuration file for proxy
 ## Apache Server Setup for forward proxy:
 
 **1. Configure forward proxy**
+![image](https://github.com/dracarys20/localhosting/assets/56256359/ce2fab1d-a770-441f-9b3e-7cc1714e8fce)
+
+**2. Add fp.local to /etc/hosts**
+![image](https://github.com/dracarys20/localhosting/assets/56256359/149f020d-f73b-4936-be6f-74e846dee730)
+
+**3. Restart httpd and verify it using curl**
+- sudo systemctl start httpd
+![image](https://github.com/dracarys20/localhosting/assets/56256359/8cc3993f-d379-4c10-bb35-120aa3fb6f22)
+
+
+# Nginx Server Setup for multiple website hosting:
+
+**1. Install Apache HTTP Server (httpd):**
+- sudo dnf install nginx
+
+**2. Create Virtual Hosts for Multiple Websites:**
+Create configuration files for each virtual host under /etc/nginx/conf.d/ directory.
+- /etc/nginx/conf.d/site1.conf
+
+- /etc/httpd/conf.d/site2.conf
 
