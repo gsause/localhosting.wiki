@@ -46,7 +46,7 @@ The authoritative DNS server sends the IP address back to the DNS resolver, whic
 
 **PTR (Pointer) Record:** Maps an IP address to a domain name (reverse DNS lookup).
 
-**TXT (Text) Record:** Stores arbitrary text data. Commonly used for various purposes like SPF (Sender Policy Framework) records for email authentication, DKIM (DomainKeys Identified Mail) records, etc.
+**TXT (Text) Record:** Stores arbitrary text data. Commonly used for various purposes like SPF (Sender Policy Framework) records for email authentication.
 
 **SOA (Start of Authority) Record:** Provides authoritative information about a DNS zone, including the primary authoritative DNS server, contact email address, zone serial number, etc.
 
