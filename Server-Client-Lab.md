@@ -10,4 +10,3 @@
 - Ensure that both virtual machines can ping each other to verify connectivity within the same subnet.
 
 ### Create a DHCP Server
-yum install
