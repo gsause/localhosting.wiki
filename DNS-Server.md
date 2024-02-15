@@ -1,4 +1,4 @@
-**Domain Name System** is a decentralized server that translates the domain names (www.example.com) to their specific ip-address (172.168.39.42) and vice versa. It essentially acts as the internet's address book, allowing users to access websites and other online resources using human-readable domain names.
+**Domain Name System** is a decentralized server that translates the domain names (www.example.com) to their specific ip-address (93.184.216.34) and vice versa. It essentially acts as the internet's address book, allowing users to access websites and other online resources using human-readable domain names.
 
 _DNS Resolution Process:_
 
