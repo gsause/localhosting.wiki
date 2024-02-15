@@ -10,6 +10,8 @@
 - Ensure that both virtual machines can ping each other to verify connectivity within the same subnet.
 
 ### Create a DHCP Server
+To automatically assign IP addresses and other network configuration information to devices that connect to our network. 
+
 - Configure the server under `/etc/dhcp/dhcpd.config`
 ```dhcpd.conf
 subnet 192.168.1.0 netmask 255.255.255.0 {
@@ -44,4 +46,9 @@ sudo systemctl restart NetworkManager
 ip a
 ```
 ### Create a DNS Nameserver
+To allow DHCP clients to resolve domain names to IP addresses within our network.
+
+- Configure the BIND server to define the DNS zones under `/etc/named.conf`
+```named.conf
+
 
