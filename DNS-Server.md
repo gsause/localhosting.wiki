@@ -1,23 +1,41 @@
 # WT is DNS server
 
 _**Domain Name System**_ is a decentralized server that translates the domain names (www.example.com) to their specific ip-address (172.168.39.42) and vice versa. It essentially acts as the internet's address book, allowing users to access websites and other online resources using human-readable domain names.
-
-               +-------------------+            +-------------------+
-               |   DNS Resolver    |            |    DNS Server     |
-               +-------------------+            +-------------------+
-                         |                                |
-                         |    DNS Query (example.com)     |
-                         |------------------------------->|
-                         |                                |
-                         |     Recursive Resolution       |
-                         |------------------------------->|
-                         |                                |
-                         |    Authoritative DNS Lookup    |
-                         |<-------------------------------|
-                         |                                |
-                         | IP Address Response (A record) |
-                         |<-------------------------------|
-                         |                                |
+```
+                     +-------------------+           +-------------------+          +--------------------------+
+                     |   DNS Resolver    |           |    DNS Server     |          |       Authoritative      |
+                     +-------------------+           +-------------------+          |        DNS Server        |
+                               |                                |                   +--------------------------+
+                               |    DNS Query (example.com)     |                                  |
+                               |------------------------------> |                                  |
+                               |                                |                                  |
+                               |     Forwarded Query            |                                  |
+                               |------------------------------> |                                  |
+                               |                                |                                  |
+                               |        No Record Found         |                                  |
+                               |        (Cache Miss)            |                                  |
+                               |        ----------------------->|                                  |
+                               |                                |                                  |
+                               |                                |          Hop the query to        |
+                               |                                |         Authoritative DNS        |
+                               |                                |--------------------------------> |
+                               |                                |                                  |
+                               |                                |    Authoritative Lookup (TLD)    |
+                               |                                | <--------------------------------|
+                               |                                |                                  |
+                               |                                |       IP Address Response        |
+                               |                                | <--------------------------------|
+                               |                                |                                  |
+                               |     IP Address Response        |                                  |
+                               | <------------------------------|                                  |
+                               |                                |                                  |
+                     +-------------------+           +-------------------+          +--------------------------+
+                     |    DNS Resolver   |           |    DNS Server     |          |       .com TLD DNS       |
+                     +-------------------+           +-------------------+          |          Server          |
+                               |                                |                   +--------------------------+
+                               |                                | 
+                               |                                | 
+```
 
 **Step 1: DNS Query Initiation:**
 The DNS resolver (client) sends a DNS query to a DNS server, requesting the IP address associated with a particular domain name.
@@ -59,7 +77,8 @@ The authoritative DNS server sends the IP address back to the DNS resolver, whic
 
 **SOA (Start of Authority) Record:** Provides authoritative information about a DNS zone, including the primary authoritative DNS server, contact email address, zone serial number, etc.
 
-
+#### Whatis
+**Authoritative zones** are hosted by DNS servers configured as primary (master) servers for those zones. These servers store the zone's data in zone files or database files and respond to DNS queries for domain names within the authoritative zone.
 
 
 
