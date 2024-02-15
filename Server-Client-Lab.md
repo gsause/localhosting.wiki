@@ -92,6 +92,6 @@ option domain-name-servers 192.168.1.77;
 
 - Reboot Client machine `reboot`
 
-- Verify DNS server 'nslookup example.local' or 'dig example.local'
+- Verify DNS server `nslookup example.local` or `dig example.local`
 
 
