@@ -70,12 +70,13 @@ $TTL 1d ; Default TTL (1 day)
                                   1h        ; Refresh (1 hour)
                                   1h        ; Retry
                                   3w        ; Expire (3 weeks)
-                                  1h )      ; Negative Cache TTL
-;
+                                  1h )      ; Negative Cache TTL/
+; A record
 @       IN      NS      ns1.example.local.
 @       IN      A       192.168.1.77
 ns1     IN      A       192.168.1.77
 ```
+- Change file ownership to named `chown :named /var/named/example.local.zone`
 
 - Start and Enable BIND
 ```
@@ -87,4 +88,10 @@ sudo systemctl enable named
     option domain-search "example.local";
     option domain-name-servers 192.168.1.77;
 ```
+- Restart DHCP server `sudo systemctl restart dhcpd`
+
+- Reboot Client machine `reboot`
+
+- Verify DNS server 'nslookup example.local' or 'dig example.local'
+
 
