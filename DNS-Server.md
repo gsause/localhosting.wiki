@@ -22,6 +22,15 @@ _**Domain Name System**_ is a decentralized server that translates the domain na
 **Step 1: DNS Query Initiation:**
 The DNS resolver (client) sends a DNS query to a DNS server, requesting the IP address associated with a particular domain name.
 
+#### DNS Resolution Process
+
+- When a DHCP client needs to resolve a domain name to an IP address (e.g., when accessing a website or connecting to another device on the network), it sends a DNS query to one of the configured internal DNS servers.
+
+- The internal DNS server receives the DNS query and checks its authoritative DNS zones to see if it has a matching resource record for the requested domain name.
+
+- If the internal DNS server finds a matching resource record in its zones, it returns the corresponding IP address to the DHCP client.
+The DHCP client then uses the returned IP address to establish the desired network connection.
+
 **Step 2: Recursive Resolution:**
 If the DNS server receiving the query is not authoritative for the requested domain, it either resolves the query from its _**cache**_ or forwards the query to other DNS servers until it finds the authoritative DNS server.
 [There are 13 authoritative root servers around the world that serve as the DNS root zone](https://www.iana.org/domains/root/servers). 
