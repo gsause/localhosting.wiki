@@ -79,7 +79,8 @@ The DNS resolver (client) sends a DNS query to the ISP DNS server, requesting th
 
 The authoritative DNS Nameserver sends the IP address back to the ISP's DNS, which is then forwarded to the client.
 
-## There are various DNS record types, each serving a specific purpose
+
+### There are various DNS record types, each serving a specific purpose
 
 **A (Address) Record:** Maps a domain name to an IPv4 address.
 
@@ -97,5 +98,5 @@ The authoritative DNS Nameserver sends the IP address back to the ISP's DNS, whi
 
 **SOA (Start of Authority) Record:** Provides authoritative information about a DNS zone, including the primary authoritative DNS server, contact email address, zone serial number, etc.
 
-#### Whatis
+**Whatis**
 Authoritative zones are hosted by DNS servers configured as primary (master) servers for those zones. These servers store the zone's data in zone files or database files and respond to DNS queries for domain names within the authoritative zone.
