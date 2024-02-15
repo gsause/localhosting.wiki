@@ -21,8 +21,9 @@ _**Domain Name System**_ is a decentralized server that translates the domain na
                                |                                |                                  |
                                |                                |          Authoritative           |                 +--------------------------+
                                |                                |      Nameserver Lookup (TLD)     |                 |       .com TLD DNS       |
-                               |                                |<-------------------------------- _                 |          Server          |
-                               |                                |                                                    +--------------------------+                   
+                               |                                |<-------------------------------- |                 |          Server          |
+                               |                                |                                  _                 +--------------------------+                   
+                               |                                |                                                                  |                 
                                |                                |                                                                  |                 
                                |                                |                      Query to (.com)TLD                          |
                                |                                |----------------------------------------------------------------> |
@@ -37,10 +38,13 @@ _**Domain Name System**_ is a decentralized server that translates the domain na
                                |                                |                       |       DNS Server        |
                                |                                |                       +-------------------------+
                                |                                |                                    |
-                               |                                |                                    |
-                               |                                |                                    |
-                               |                                |                                    |
-                               |                                |                                    |
+                               |                                |           IP address               |
+                               |                                |       (record A) response          |
+                               |                                | <----------------------------------|
+                               |                                |                                    _
+                               |       Forwarded Response       |
+                               | <------------------------------|
+                               |                                _
 
 ```
 
