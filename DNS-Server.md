@@ -98,5 +98,5 @@ The authoritative DNS Nameserver sends the IP address back to the ISP's DNS, whi
 
 **SOA (Start of Authority) Record:** Provides authoritative information about a DNS zone, including the primary authoritative DNS server, contact email address, zone serial number, etc.
 
-**Whatis**
+
 Authoritative zones are hosted by DNS servers configured as primary (master) servers for those zones. These servers store the zone's data in zone files or database files and respond to DNS queries for domain names within the authoritative zone.
