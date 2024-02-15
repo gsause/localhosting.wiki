@@ -16,10 +16,10 @@ _- If the internal DNS server finds a matching resource record in its zones, it 
                                |    DNS Query (example.com)     |                                  |
                                |------------------------------> |                                  |
                                |                                |                                  |
-                               |     Forwarded Query            |                                  |
+                               |     Forward the Query          |                                  |
                                |------------------------------> |                                  |
                                |                                |                                  |
-                               |        No Record Found         |                                  |
+                               |        If no Record Found      |                                  |
                                |        (Cache Miss)            |                                  |
                                |        ----------------------->|                                  |
                                |                                |          Hop the query to        |
@@ -32,7 +32,7 @@ _- If the internal DNS server finds a matching resource record in its zones, it 
                                |                                |                                  _                 +--------------------------+                   
                                |                                |                                                                  |                 
                                |                                |                                                                  |                 
-                               |                                |                      Query to (.com)TLD                          |
+                               |                                |                      Query to (.com) TLD                         |
                                |                                |----------------------------------------------------------------> |
                                |                                |                                                                  |    
                                |                                |                                                                  |    
@@ -42,7 +42,7 @@ _- If the internal DNS server finds a matching resource record in its zones, it 
                                |                                |                                  
                                |                                |                       +-------------------------+
                                |                                |                       |      Authoritative      |
-                               |                                |                       |       DNS Server        |
+                               |                                |                       |       Nameserver        |
                                |                                |                       +-------------------------+
                                |                                |                                    |
                                |                                |                                    |
