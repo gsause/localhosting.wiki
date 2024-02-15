@@ -45,8 +45,16 @@ sudo systemctl restart NetworkManager
 ### IP should be under specified dhcp range
 ip a
 ```
+
+
+
+
 ### Create a DNS Nameserver
-To allow DHCP clients to resolve domain names to IP addresses within our network.
+To allow DHCP clients to resolve the domain name to IP addresses. Since our internal network is not connected to the internet, DNS resolution is limited to the domains and resources hosted within our internal network.
+
+The internal DNS server will respond to DNS queries for domain names within its authoritative zones (configured in its BIND zone files). If client sends a DNS query for a domain outside of the internal network (e.g., google.com), it will typically result in a timeout or a response indicating that the domain could not be resolved.
+***
+
 
 - Configure the BIND server to define the DNS zones under `/etc/named.conf`
 ```named.conf
