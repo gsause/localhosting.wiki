@@ -38,10 +38,16 @@ _**Domain Name System**_ is a decentralized server that translates the domain na
                                |                                |                       |       DNS Server        |
                                |                                |                       +-------------------------+
                                |                                |                                    |
+                               |                                |                                    |
+                               |                                |         Forwarded Query            |
+                               |                                |----------------------------------> |
+                               |                                |                                    |
+                               |                                |                                    |
                                |                                |           IP address               |
                                |                                |       (record A) response          |
                                |                                | <----------------------------------|
                                |                                |                                    _
+                               |                                |
                                |       Forwarded Response       |
                                | <------------------------------|
                                |                                _
