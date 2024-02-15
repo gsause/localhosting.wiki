@@ -85,8 +85,8 @@ sudo systemctl enable named
 ```
 - Configure DHCP to Provide DNS Server Address
 ```dhcpd.conf
-    option domain-search "example.local";
-    option domain-name-servers 192.168.1.77;
+option domain-search "example.local";
+option domain-name-servers 192.168.1.77;
 ```
 - Restart DHCP server `sudo systemctl restart dhcpd`
 
