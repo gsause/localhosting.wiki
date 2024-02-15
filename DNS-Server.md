@@ -2,10 +2,10 @@
 
 _**Domain Name System**_ is a decentralized server that translates the domain names (www.example.com) to their specific ip-address (172.168.39.42) and vice versa. It essentially acts as the internet's address book, allowing users to access websites and other online resources using human-readable domain names.
 ```
-                     +-------------------+           +-------------------+          +--------------------------+
-                     |   DNS Resolver    |           |    DNS Server     |          |       Authoritative      |
-                     +-------------------+           +-------------------+          |        DNS Server        |
-                               |                                |                   +--------------------------+
+                     +-------------------+           +-------------------+          +-----------------------+
+                     |   DNS Resolver    |           |   ISP DNS Server  |          |   Root DNS Server     |
+                     +-------------------+           +-------------------+          +-----------------------+
+                               |                                |                                  |
                                |    DNS Query (example.com)     |                                  |
                                |------------------------------> |                                  |
                                |                                |                                  |
@@ -15,26 +15,33 @@ _**Domain Name System**_ is a decentralized server that translates the domain na
                                |        No Record Found         |                                  |
                                |        (Cache Miss)            |                                  |
                                |        ----------------------->|                                  |
-                               |                                |                                  |
                                |                                |          Hop the query to        |
-                               |                                |         Authoritative DNS        |
+                               |                                |              Root DNS            |
                                |                                |--------------------------------> |
                                |                                |                                  |
-                               |                                |    Authoritative Lookup (TLD)    |
-                               |                                | <--------------------------------|
-                               |                                |                                  |
-                               |                                |       IP Address Response        |
-                               |                                | <--------------------------------|
-                               |                                |                                  |
-                               |     IP Address Response        |                                  |
-                               | <------------------------------|                                  |
-                               |                                |                                  |
-                     +-------------------+           +-------------------+          +--------------------------+
-                     |    DNS Resolver   |           |    DNS Server     |          |       .com TLD DNS       |
-                     +-------------------+           +-------------------+          |          Server          |
-                               |                                |                   +--------------------------+
-                               |                                | 
-                               |                                | 
+                               |                                |          Authoritative           |                 +--------------------------+
+                               |                                |      Nameserver Lookup (TLD)     |                 |       .com TLD DNS       |
+                               |                                |<-------------------------------- _                 |          Server          |
+                               |                                |                                                    +--------------------------+                   
+                               |                                |                                                                  |                 
+                               |                                |                      Query to (.com)TLD                          |
+                               |                                |----------------------------------------------------------------> |
+                               |                                |                                                                  |    
+                               |                                |                                                                  |    
+                               |                                |               Authoritative Nameserver response                  |
+                               |                                | <----------------------------------------------------------------|    
+                               |                                |                                                                  _    
+                               |                                |                                  
+                               |                                |                       +-------------------------+
+                               |                                |                       |      Authoritative      |
+                               |                                |                       |       DNS Server        |
+                               |                                |                       +-------------------------+
+                               |                                |                                    |
+                               |                                |                                    |
+                               |                                |                                    |
+                               |                                |                                    |
+                               |                                |                                    |
+
 ```
 
 **Step 1: DNS Query Initiation:**
@@ -82,3 +89,10 @@ The authoritative DNS server sends the IP address back to the DNS resolver, whic
 
 
 
+                                                                                                   |
+                               |                                +----------------------------------+
+                               |                                |          Authoritative           |
+                               |                                |            DNS Server            |
+                               |                                +----------------------------------+                                  
+                               |                                |       IP Address Response        |
+                               |                                | <--------------------------------|
