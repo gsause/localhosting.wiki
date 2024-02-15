@@ -10,3 +10,38 @@
 - Ensure that both virtual machines can ping each other to verify connectivity within the same subnet.
 
 ### Create a DHCP Server
+- Configure the server under `/etc/dhcp/dhcpd.config`
+```dhcpd.conf
+subnet 192.168.1.0 netmask 255.255.255.0 {
+    option routers 192.168.1.254;
+    option subnet-mask 255.255.255.0;
+    option domain-search "corp.com";
+    option domain-name-servers 192.168.1.1;
+    option time-offset 19800;
+    option broadcast-address 192.168.1.255;
+    range 192.168.1.2 192.168.1.100;
+    max-lease-time 7200;
+}
+```
+- Start DHCP server
+```start
+sudo systemctl start dhcpd
+sudo systemctl enable dhcpd
+```
+- Configure Firewall
+```firewall
+sudo firewall-cmd --add-service=dhcp --permanent
+sudo firewall-cmd --reload
+```
+- Test DHCP server, boot the client machine and configure its network adapter to use DHCP.
+```nmtui
+sudo nmtui
+
+### Under edit a connection, change IPv4 configuration to Automatic
+sudo systemctl restart NetworkManager
+
+### IP should be under specified dhcp range
+ip a
+```
+### Create a DNS Nameserver
+
