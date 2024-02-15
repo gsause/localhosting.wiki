@@ -1,6 +1,6 @@
 ### Create two VMs (Server, Client) in Vmware Workstation both belong to the same Subnet
-- Create the virtual machines, I choose Alma minimal operating system and configure the settings as needed (CPU, RAM, disk size).
-- Install packages in server: nginx for webserver, bind for DNS, tftp for TFTP, dhcp-server for DHCP.
+- Create the virtual machines, I opted Alma minimal operating system and configure the settings as needed (CPU, RAM, disk size).
+- Install packages in server machine: nginx for webserver, bind for DNS, tftp for TFTP, dhcp-server for DHCP.
 #### Network Segmentation
 - Configure the network adapter to use "Custom: Specific virtual network", I selected Custom(VMnet0).
 - Uncheck the DHCP and host adapter box in VMware Network Settings for VMnet0 under Edit > Virtual Network Editor.
@@ -46,6 +46,7 @@ sudo systemctl restart NetworkManager
 ip a
 ```
 
+
 ### Create a DNS Nameserver
 To allow DHCP clients to resolve the domain name to IP addresses. Since our internal network is not connected to the internet, DNS resolution is limited to the domains and resources hosted within our internal network.
 
@@ -54,5 +55,36 @@ The internal DNS server will respond to DNS queries for domain names within its 
 
 - Configure the BIND server to define the DNS zones under `/etc/named.conf`
 ```named.conf
+zone "example.com" {
+    type master;
+    file "/var/named/example.com.zone";
+};
+```
 
+- Configure a forward zone file for _example.com_ under `/var/named/example.local.zone`
+```example.local.zone
+$TTL 1d ; Default TTL (1 day)
+
+@ IN SOA ns1.example.local. admin.example.local.(
+                                  3         ; Serial
+                                  1h        ; Refresh (1 hour)
+                                  1h        ; Retry
+                                  3w        ; Expire (3 weeks)
+                                  1h )      ; Negative Cache TTL
+;
+@       IN      NS      ns1.example.local.
+@       IN      A       192.168.1.77
+ns1     IN      A       192.168.1.77
+```
+
+- Start and Enable BIND
+```
+sudo systemctl start named
+sudo systemctl enable named
+```
+- Configure DHCP to Provide DNS Server Address
+```dhcpd.conf
+    option domain-search "example.local";
+    option domain-name-servers 192.168.1.77;
+```
 
