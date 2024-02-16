@@ -1,5 +1,5 @@
 ### Create two VMs (Server, Client) in Vmware Workstation both belong to the same Subnet
-- Create the virtual machines, I opted Alma minimal operating system and configure the settings as needed (CPU, RAM, disk size).
+- Create the virtual machines, I opted CENTOS/RHEL AlmaLinux OS 9.3 Minimal ISO and configured the settings as needed (CPU, RAM, disk size).
 - Install packages in server machine: dhcp-server for DHCP, bind and bind-utils for DNS, tftp for TFTP, nginx for webserver, syslinux for boot-loader.
 #### Network Segmentation
 - Configure the network adapter to use "Custom: Specific virtual network", I selected Custom(VMnet0).
