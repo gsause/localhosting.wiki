@@ -1,8 +1,8 @@
-### Create two VMs (Server, Client) in Vmware Workstation both belong to the same Subnet
+### Create two VMs (Server, Client) in Vmware Workstation Pro both belong to the same Subnet
 - Create the virtual machines, I opted CENTOS/RHEL AlmaLinux OS 9.3 Minimal ISO and configured the settings as needed (CPU, RAM, disk size).
 - Install packages in server machine: dhcp-server for DHCP, bind and bind-utils for DNS, tftp for TFTP, nginx for webserver, syslinux for boot-loader.
 #### Network Segmentation
-- Configure the network adapter to use "Custom: Specific virtual network", I selected Custom(VMnet0).
+- Configure the network adapter to use "Custom: Specific virtual network", I selected Custom(VMnet2).
 - Uncheck the DHCP and host adapter box in VMware Network Settings for VMnet0 under Edit > Virtual Network Editor.
 - Configure static IP addresses manually.
 - - Server: IP address: 192.168.1.10/24, Default gateway: 192.168.1.1
