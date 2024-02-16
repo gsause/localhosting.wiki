@@ -108,7 +108,11 @@ $TTL 1d ; Default TTL (1 day)
 77      IN      PTR     ns1.example.local.
 ```
 
-- Change file ownership to named `chown :named /var/named/example.local.zone`
+- Change the file ownership of `example.local.zone` and `1.168.192.in-addr.arpa.zone` to named 
+```
+chown :named /var/named/example.local.zone
+chown :named /var/named/1.168.192.in-addr.arpa.zone
+```
 
 - Start and Enable BIND
 ```
