@@ -53,6 +53,7 @@ The internal DNS server will respond to DNS queries for domain names within its 
 ***
 
 - Configure the BIND server to define the DNS zones under `/etc/named.conf`
+- I chose example.local for this lab, you can try anything.anything or kanye.west 
 ```named.conf
 /*Forward zone*/
 zone "example.local" IN {
@@ -66,6 +67,7 @@ zone "1.168.192.in-addr.arpa" IN {
     file "/var/named/1.168.192.in-addr.arpa.zone";
 };
 ```
+- IN means INTERNET
 
 - Configure a forward zone file for _example.local_ under `/var/named/example.local.zone`
 ```example.local.zone
