@@ -1,1 +1,2 @@
-Welcome to the localhosting wiki!
+# Welcome to the localhosting wiki
+
