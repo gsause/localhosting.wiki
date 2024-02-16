@@ -1,6 +1,6 @@
 ### Create two VMs (Server, Client) in Vmware Workstation both belong to the same Subnet
 - Create the virtual machines, I opted Alma minimal operating system and configure the settings as needed (CPU, RAM, disk size).
-- Install packages in server machine: nginx for webserver, bind for DNS, tftp for TFTP, dhcp-server for DHCP.
+- Install packages in server machine: nginx for webserver, bind for DNS, nslookup/dig for IP Lookup, dhcp-server for DHCP, tftp for TFTP, syslinux for boot-loader.
 #### Network Segmentation
 - Configure the network adapter to use "Custom: Specific virtual network", I selected Custom(VMnet0).
 - Uncheck the DHCP and host adapter box in VMware Network Settings for VMnet0 under Edit > Virtual Network Editor.
