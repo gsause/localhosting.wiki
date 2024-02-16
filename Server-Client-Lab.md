@@ -1,6 +1,6 @@
 ### Create two VMs (Server, Client) in Vmware Workstation both belong to the same Subnet
 - Create the virtual machines, I opted Alma minimal operating system and configure the settings as needed (CPU, RAM, disk size).
-- Install packages in server machine: nginx for webserver, bind for DNS, nslookup/dig for IP Lookup, dhcp-server for DHCP, tftp for TFTP, syslinux for boot-loader.
+- Install packages in server machine: dhcp-server for DHCP, bind and bind-utils for DNS, tftp for TFTP, nginx for webserver, syslinux for boot-loader.
 #### Network Segmentation
 - Configure the network adapter to use "Custom: Specific virtual network", I selected Custom(VMnet0).
 - Uncheck the DHCP and host adapter box in VMware Network Settings for VMnet0 under Edit > Virtual Network Editor.
@@ -46,7 +46,6 @@ sudo systemctl restart NetworkManager
 ip a
 ```
 
-
 ### Create a DNS Nameserver
 To allow DHCP clients to resolve the domain name to IP addresses. Since our internal network is not connected to the internet, DNS resolution is limited to the domains and resources hosted within our internal network.
 
@@ -55,14 +54,23 @@ The internal DNS server will respond to DNS queries for domain names within its 
 
 - Configure the BIND server to define the DNS zones under `/etc/named.conf`
 ```named.conf
-zone "example.com" {
+/*Forward zone*/
+zone "example.local" IN {
     type master;
-    file "/var/named/example.com.zone";
+    file "/var/named/example.local.zone";
+};
+
+/*Reverse zone*/
+zone "1.168.192.in-addr.arpa" IN {
+    type master;
+    file "/var/named/1.168.192.in-addr.arpa.zone";
 };
 ```
 
-- Configure a forward zone file for _example.com_ under `/var/named/example.local.zone`
+- Configure a forward zone file for _example.local_ under `/var/named/example.local.zone`
 ```example.local.zone
+; Forward Zone Configuration
+
 $TTL 1d ; Default TTL (1 day)
 
 @ IN SOA ns1.example.local. admin.example.local.(
@@ -71,11 +79,33 @@ $TTL 1d ; Default TTL (1 day)
                                   1h        ; Retry
                                   3w        ; Expire (3 weeks)
                                   1h )      ; Negative Cache TTL/
-; A record
+; NS record
 @       IN      NS      ns1.example.local.
+
+; A record
 @       IN      A       192.168.1.77
 ns1     IN      A       192.168.1.77
 ```
+
+- Configure a reverse zone file for _example.local_ under `/var/named/1.168.192.in-addr.arpa.zone`
+```1.168.192.in-addr.arpa.zone
+; Reverse Zone Configuration
+
+$TTL 1d ; Default TTL (1 day)
+
+@ IN SOA ns1.example.local. admin.example.local.(
+                                  3         ; Serial
+                                  1h        ; Refresh (1 hour)
+                                  1h        ; Retry
+                                  3w        ; Expire (3 weeks)
+                                  1h )      ; Negative Cache TTL/
+; NS record
+@       IN      NS      ns1.example.local.
+
+; PTR record
+77      IN      PTR     ns1.example.local.
+```
+
 - Change file ownership to named `chown :named /var/named/example.local.zone`
 
 - Start and Enable BIND
