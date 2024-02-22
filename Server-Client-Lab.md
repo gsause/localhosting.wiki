@@ -134,8 +134,8 @@ option domain-name-servers 192.168.1.77;
 ### Perform PXE boot using TFTP server
 To allow DHCP clients to boot and load an operating system over the network, typically used in scenarios like mass network installations or diskless workstations.
 
-- Configure TFTP server
-```
+- Configure TFTP server under `/etc/xinetd.d/tftp`
+```tftp
 service tftp
 {
     socket_type        = dgram
@@ -170,4 +170,28 @@ subnet 192.168.1.0 netmask 255.255.255.0 {
 }
 ```
 
+- We are gonna use nginx server as web server to host 
+- Configure the Nginx server under `/etc/nginx/conf.d/pxe_alma.conf`
+```pxe_alma.conf
+server{
+        listen 80;
+        server_name crop.com;
+        root /usr/share/html/alma9;
+}
+```
+
 - 
+
+- Allow all the services through firewall
+```
+firewall-cmd --add-service=dhcp --permanent
+firewall-cmd --add-service=tftp --permanent
+firewall-cmd --add-service=xinetd --permanent
+firewall-cmd --add-service=nginx --permanent
+firewall-cmd --reload
+```
+
+- Temporarily disable SELinux to permissive mode
+```
+setenforce 0
+```
