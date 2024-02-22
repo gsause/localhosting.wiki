@@ -1,6 +1,6 @@
 ### Create two VMs (Server, Client) in Vmware Workstation Pro both belong to the same Subnet
 - Create the virtual machines, I opted CENTOS/RHEL AlmaLinux OS 9.3 Minimal ISO and configured the settings as needed (CPU, RAM, disk size).
-- Install packages in server machine: dhcp-server for DHCP, bind and bind-utils for DNS, tftp for TFTP, nginx for webserver, syslinux for boot-loader.
+- Install packages in server machine: dhcp-server for DHCP, bind and bind-utils for DNS, tftp for TFTP, nginx for webserver, syslinux for boot-loader and wget for alma linux iso download. 
 #### Network Segmentation
 - Configure the network adapter to use "Custom: Specific virtual network", I selected Custom(VMnet2).
 - Uncheck the DHCP and host adapter box in VMware Network Settings for VMnet0 under Edit > Virtual Network Editor.
@@ -131,3 +131,43 @@ option domain-name-servers 192.168.1.77;
 - Verify DNS server `nslookup example.local` or `dig example.local`
 
 
+### Perform PXE boot using TFTP server
+To allow DHCP clients to boot and load an operating system over the network, typically used in scenarios like mass network installations or diskless workstations.
+
+- Configure TFTP server
+```
+service tftp
+{
+    socket_type        = dgram
+    protocol           = udp
+    wait               = yes
+    user               = root
+    server             = /usr/sbin/in.tftpd
+    server_args        = -s /var/lib/tftpboot
+    disable            = no
+    per_source         = 11
+    cps                = 100 2
+}
+
+#disable = no - Indicates that the service is enabled and will respond to requests
+#per_source - maximum number of concurrent transfers allowed per source IP address
+#cps - connections per second with a burst value of 2
+```
+
+- Configure the server under `/etc/dhcp/dhcpd.config`
+```dhcpd.conf
+subnet 192.168.1.0 netmask 255.255.255.0 {
+    option routers 192.168.1.254;
+    option subnet-mask 255.255.255.0;
+    option domain-search "corp.com";
+    option domain-name-servers 192.168.1.1;
+    option time-offset 19800;
+    option broadcast-address 192.168.1.255;
+    range 192.168.1.2 192.168.1.100;
+    max-lease-time 7200;
+    next-server 192.168.1.10;  # IP address of the TFTP server (using same server machine IP)
+    filename "pxelinux.0";     # Bootloader filename
+}
+```
+
+- 
