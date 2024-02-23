@@ -182,7 +182,7 @@ server{
 
 - 
 
-- Allow all the services through firewall
+- Allow incoming connections to these services in the firewall
 ```
 firewall-cmd --add-service=dhcp --permanent
 firewall-cmd --add-service=tftp --permanent
