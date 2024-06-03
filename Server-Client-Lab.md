@@ -1,6 +1,6 @@
 ### Create two VMs (Server, Client) in Vmware Workstation Pro both belong to the same Subnet
 - Create the virtual machines, I opted CENTOS/RHEL AlmaLinux OS 9.3 Minimal ISO and configured the settings as needed (CPU, RAM, disk size).
-- Install packages in server machine: dhcp-server for DHCP, bind and bind-utils for DNS, tftp for TFTP, nginx for webserver, syslinux for boot-loader and wget for alma linux iso download. 
+- Install packages in server machine: **dhcp-server** for DHCP, **bind and bind-utils** for DNS, **tftp** for TFTP, **nginx** for webserver, **syslinux** for boot-loader and **wget** for alma linux iso download. 
 #### Network Segmentation
 - Configure the network adapter to use "Custom: Specific virtual network", I selected Custom(VMnet2).
 - Uncheck the DHCP and host adapter box in VMware Network Settings for VMnet0 under Edit > Virtual Network Editor.
@@ -67,6 +67,8 @@ zone "1.168.192.in-addr.arpa" IN {
     file "/var/named/1.168.192.in-addr.arpa.zone";
 };
 ```
+- ARPA stands for Advanced Research Projects Agency
+
 - IN means INTERNET
 
 - Configure a forward zone file for _example.local_ under `/var/named/example.local.zone`
@@ -119,12 +121,19 @@ chown :named /var/named/1.168.192.in-addr.arpa.zone
 sudo systemctl start named
 sudo systemctl enable named
 ```
-- Configure DHCP to Provide DNS Server Address
+
+- Configure Firewall
+```firewall
+sudo firewall-cmd --add-service=dns --permanent
+sudo firewall-cmd --reload
+```
+
+- Configure DHCP to Provide DNS Server Address `/etc/dhcp/dhcpd.config`
 ```dhcpd.conf
 option domain-search "example.local";
 option domain-name-servers 192.168.1.77;
 ```
-- Restart DHCP server `sudo systemctl restart dhcpd`
+- Restart DHCP server `sudo systemctl restart dhcpd named`
 
 - Reboot Client machine `reboot`
 
